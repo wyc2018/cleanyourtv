@@ -93,6 +93,8 @@
     <!-- A tile's artwork instead of the app's banner: "package=drawable", a banner_* drawable bundled with the
          launcher (res/drawable). banner_tv is a magenta field with the Live TV glyph. -->
     <string-array name="app_banners">
+        <item>tv.huan.aliyunpan=banner_aliyun</item>
+        <item>com.android.settings=banner_settings</item>
     </string-array>
 
     <!-- TVs with no TvInputManager have no HDMI list to read, but their own source-selection panel
@@ -543,6 +545,11 @@
          Live TV window does not keep the screen on (CVTE): there the system screensaver would start in the
          middle of a programme. Can also be set with "home_idle_clock_minutes": 10 in a theme's config.json. -->
     <integer name="home_idle_clock_minutes">0</integer>
+    <!-- With home_idle_clock_minutes, Home starts the system screensaver chosen in Settings (any dream app,
+         e.g. an add-on's) instead of the launcher's own clock. For TVs whose firmware never starts the system
+         screensaver by itself (Hisense VIDAA). Falls back to the launcher's clock when the TV has no way to
+         start a dream. Off by default; a theme can set "home_idle_dream": true. -->
+    <bool name="home_idle_dream">false</bool>
     <!-- Back on the Home screen opens the clock screensaver (ClockActivity, the same screen as
          home_idle_clock_minutes). Back keeps working as usual inside apps and Settings; only Home's own Back
          press changes. Off by default (Back does nothing on Home); a theme can set "back_opens_clock": true. -->

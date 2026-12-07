@@ -126,7 +126,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private long idleClockMs;
     /** Back on Home opens ClockActivity (config.xml, back_opens_clock). */
     private boolean backOpensClock;
-    private final Runnable showIdleClock = () -> startActivity(new Intent(this, ClockActivity.class));
+    /** The idle timer starts the system screensaver instead (config.xml, home_idle_dream). */
+    private boolean idleDream;
+    private final Runnable showIdleClock = () -> {
+        if (idleDream) {
+            // SystemUI's dream shortcut: starts whichever screensaver Settings picked, as a dock would.
+            try {
+                startActivity(new Intent(Intent.ACTION_MAIN)
+                        .setComponent(new ComponentName("com.android.systemui", "com.android.systemui.Somnambulator"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return;
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+            }
+        }
+        startActivity(new Intent(this, ClockActivity.class));
+    };
     private String liveTvAction;
     private String liveTvInputId;
     /** The app library is on (config.xml, app_library): only then can the tile menu take an app off Home. */
@@ -490,6 +504,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         liveTvPkg = cfg.liveTvPackage;
         homeIgnoreChannelKeys = cfg.homeIgnoreChannelKeys;
         idleClockMs = cfg.homeIdleClockMinutes * MINUTE_MS;
+        idleDream = cfg.homeIdleDream;
         backOpensClock = cfg.backOpensClock;
         bootToLiveTv = cfg.bootToLiveTv;
         bootInputId = LaunchActions.inputId(cfg.launchActions.get(cfg.liveTvPackage));
